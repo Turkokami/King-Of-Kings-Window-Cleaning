@@ -5,6 +5,7 @@
  * M5 title/description, M7 shared hero + logo on every page, and the one place
  * schema is written. Nothing else in this codebase emits JSON-LD.
  */
+import SpeedInsights from '@vercel/speed-insights/astro';
 import { BUSINESS } from '../data/business';
 import { buildGraph, type PageSchemaInput } from '../lib/schema';
 import { trimDescription } from '../lib/seo';
@@ -78,6 +79,8 @@ const jsonld = buildGraph({ ...schema, description });
   <script type="application/ld+json" is:inline set:html={jsonld} />
 
   <slot name="head" />
+  {/* Vercel Speed Insights (free tier): first-party page-speed readings, cookieless. */}
+  <SpeedInsights />
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
