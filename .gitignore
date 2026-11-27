@@ -1,1 +1,6 @@
 .image-work/
+node_modules/
+dist/
+.astro/
+.vercel/
+.env*
